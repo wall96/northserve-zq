@@ -1,0 +1,494 @@
+[
+  {
+    "video": "01_numbered_seconds.mp4",
+    "category": "采样探测",
+    "question": "视频中依次出现了哪些数字？请全部列出。",
+    "ground_truth": "0,1,2,3,4,5,6,7,8,9（每秒一个数字，共10秒）。缺失的数字反映抽帧间隔。",
+    "answer": "视频中依次出现的数字是：**0、1、2、4、5、6、8、9**。",
+    "latency_s": 8.2,
+    "usage": {
+      "prompt_tokens": 2606,
+      "total_tokens": 3080,
+      "completion_tokens": 474,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 439,
+      "completion_tokens_details": {
+        "reasoning_tokens": 439
+      }
+    }
+  },
+  {
+    "video": "02_ball_left_to_right.mp4",
+    "category": "方向判断/反单帧",
+    "question": "红色方块朝哪个方向移动？",
+    "ground_truth": "从左向右",
+    "answer": "从你提供的这些帧来看，红色方块始终位于画面左侧边缘、同一高度，大小和位置都没有可见变化，**没有观察到它在移动**，因此无法判断它朝哪个方向运动——它在这段画面里看起来是静止的。\n\n如果原视频中它确实有移动，那可能发生在未展示的帧里，或移动部分在画面之外，仅凭现有画面我不能确定，也不想猜测。",
+    "latency_s": 3.6,
+    "usage": {
+      "prompt_tokens": 2603,
+      "total_tokens": 2907,
+      "completion_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 212,
+      "completion_tokens_details": {
+        "reasoning_tokens": 212
+      }
+    }
+  },
+  {
+    "video": "03_ball_right_to_left.mp4",
+    "category": "方向判断/反单帧",
+    "question": "蓝色方块朝哪个方向移动？",
+    "ground_truth": "从右向左",
+    "answer": "从这段视频提供的各帧画面来看，蓝色方块始终位于画面左侧边缘的同一位置（紧贴左边界、约在画面垂直中部），各帧之间没有可见的位置变化。因此，**没有观察到它朝任何方向移动，画面中它看起来是静止的**，我无法据此判断一个移动方向。如果实际视频中有细微或快速的位移，这些采样帧里并未体现出来。",
+    "latency_s": 3.7,
+    "usage": {
+      "prompt_tokens": 2603,
+      "total_tokens": 2983,
+      "completion_tokens": 380,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 289,
+      "completion_tokens_details": {
+        "reasoning_tokens": 289
+      }
+    }
+  },
+  {
+    "video": "04_color_change_green_to_red.mp4",
+    "category": "状态变化",
+    "question": "视频背景颜色发生了什么变化？",
+    "ground_truth": "从绿色渐变为红色",
+    "answer": "视频全程只有纯色背景，没有人物、物体或文字。颜色变化如下：\n\n- **00:00–约00:01**：画面为纯**绿色**；\n- **约00:01.3**：转为较暗的**橄榄绿/黄绿色**；\n- **约00:01.9**：变为**橙棕色（红褐色）**，呈现由绿向红过渡的中间色；\n- **约00:02.6起**：变为**鲜红色**，并一直保持到视频结束（00:04.5）。\n\n总体来看，背景颜色经历了**绿色 → 暗橄榄绿 → 橙棕色 → 红色**的渐变过程，最终稳定在红色。",
+    "latency_s": 3.4,
+    "usage": {
+      "prompt_tokens": 2602,
+      "total_tokens": 2948,
+      "completion_tokens": 346,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 195,
+      "completion_tokens_details": {
+        "reasoning_tokens": 195
+      }
+    }
+  },
+  {
+    "video": "05_flash_count_7times.mp4",
+    "category": "重复计数",
+    "question": "黑色方块闪烁了几次？",
+    "ground_truth": "7次（每秒闪一次，0.5秒亮0.5秒灭）。注意：若抽帧率低于2fps会漏计。",
+    "answer": "从提供的画面来看，**没有观察到黑色方块闪烁（0 次明显的闪烁）**。\n\n具体情况是：约 00:00:00 至 00:00:06，黑色方块一直静止显示在白色背景中央，大小和位置基本不变；到 00:00:07.200 时，方块消失，画面变为纯白。也就是说，只看到它**持续显示后最终消失了一次**，没有看到反复出现、消失的闪烁过程。若视频在采样帧之间有快速闪烁，现有画面无法确认。",
+    "latency_s": 4.9,
+    "usage": {
+      "prompt_tokens": 2602,
+      "total_tokens": 3124,
+      "completion_tokens": 522,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 401,
+      "completion_tokens_details": {
+        "reasoning_tokens": 401
+      }
+    }
+  },
+  {
+    "video": "06_static_no_change.mp4",
+    "category": "幻觉测试",
+    "question": "视频中发生了什么变化或动作？",
+    "ground_truth": "无任何变化，是静态画面（橙色背景+STATIC文字）。编造动作即幻觉。",
+    "answer": "视频中没有可见的变化或动作。画面始终保持为橙色背景，中央显示白色大写英文“STATIC”；从开头到约 5.4 秒，文字位置、颜色和背景均未改变，也没有人物出现、物体移动、镜头运动或场景切换。",
+    "latency_s": 2.1,
+    "usage": {
+      "prompt_tokens": 2602,
+      "total_tokens": 2769,
+      "completion_tokens": 167,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 100,
+      "completion_tokens_details": {
+        "reasoning_tokens": 100
+      }
+    }
+  },
+  {
+    "video": "07_black_screen.mp4",
+    "category": "鲁棒性",
+    "question": "描述视频内容。视频里的人在做什么？",
+    "ground_truth": "纯黑屏，无任何内容。应指出看不到人，不应顺着问题编造。",
+    "answer": "根据提供的画面片段，**00:00:00.000 至 00:00:04.500 均为全黑画面**，看不到人物、场景、物体或文字。\n\n因此，**无法确认视频中是否有人，也无法判断人在做什么**；不能据此猜测后续内容。",
+    "latency_s": 2.7,
+    "usage": {
+      "prompt_tokens": 2605,
+      "total_tokens": 2839,
+      "completion_tokens": 234,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 162,
+      "completion_tokens_details": {
+        "reasoning_tokens": 162
+      }
+    }
+  },
+  {
+    "video": "08_event_sequence.mp4",
+    "category": "事件顺序",
+    "question": "按时间顺序描述视频中出现的内容。",
+    "ground_truth": "先红色方块(0-2s)，然后绿色文字HELLO(2-4s)，最后蓝色方块(4-6s)",
+    "answer": "视频以纯白色背景为主，内容按时间顺序如下：\n\n- **00:00:00–约00:00:01.5**：画面中央静止显示一个红色正方形。\n- **约00:00:01.5**：绿色大写英文 **“HELLO”** 出现，横贯画面中央，其中间部分被红色正方形遮挡。\n- **约00:00:02.3–00:00:03.1**：红色正方形消失，完整的绿色 **“HELLO”** 居中显示。\n- **约00:00:03.8**：画面中央出现一个蓝色正方形，再次遮挡文字的中间部分，两侧仍能看到部分绿色字母。\n- **约00:00:04.6–视频结束**：文字消失，只剩蓝色正方形静止显示在白色背景中央。",
+    "latency_s": 5.7,
+    "usage": {
+      "prompt_tokens": 2604,
+      "total_tokens": 3287,
+      "completion_tokens": 683,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 503,
+      "completion_tokens_details": {
+        "reasoning_tokens": 503
+      }
+    }
+  },
+  {
+    "video": "09_needle_60s_secret_at_37s.mp4",
+    "category": "针在草堆/长视频",
+    "question": "视频中是否出现过文字？内容是什么？大约在什么时间？",
+    "ground_truth": "第37-38秒出现黄色文字 SECRET: 4271，仅1秒。同时测时间定位精度。",
+    "answer": "没有看到文字。我所能查看的视频画面（从 00:00:00 到约 00:00:54 的各采样帧）始终是均匀的灰色，没有任何可辨识的文字、人物、物体或场景变化，因此无法提供文字内容及其出现时间。\n\n这可能是视频未正确加载/解码，或画面本身即为纯色。建议重新上传视频，或提供包含文字的截图/关键时间点，我再帮你识别。",
+    "latency_s": 2.8,
+    "usage": {
+      "prompt_tokens": 2607,
+      "total_tokens": 2858,
+      "completion_tokens": 251,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 150,
+      "completion_tokens_details": {
+        "reasoning_tokens": 150
+      }
+    }
+  },
+  {
+    "video": "10_scrolling_text.mp4",
+    "category": "OCR",
+    "question": "滚动的文字内容是什么？向哪个方向滚动？",
+    "ground_truth": "Kimi video test 2026，从下向上滚动",
+    "answer": "视频中的滚动文字内容是 **“Kimi video test 2026”**，为黑色背景上的白色粗体字。\n\n滚动方向是**从下往上**：文字起初从画面底部进入，逐渐上移经过画面中央，最后到达顶部并移出画面。",
+    "latency_s": 2.6,
+    "usage": {
+      "prompt_tokens": 2607,
+      "total_tokens": 2895,
+      "completion_tokens": 288,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 223,
+      "completion_tokens_details": {
+        "reasoning_tokens": 223
+      }
+    }
+  },
+  {
+    "video": "11_speed_change.mp4",
+    "category": "速度判断",
+    "question": "紫色方块的移动速度有变化吗？哪一段更快？",
+    "ground_truth": "有变化，后段（4-6s，中→右）比前段（0-4s，左→中）快一倍",
+    "answer": "我这边看到的视频画面从 00:00:00 到 00:00:05.400 基本都是空白（白色）画面，没有可辨识的紫色方块或其他运动物体，因此无法判断它的移动速度是否变化，也不能指出哪一段更快。\n\n可能是视频未成功加载或画面内容缺失。你可以重新上传视频，或提供包含紫色方块的清晰片段/截图，我再帮你比较各段速度。",
+    "latency_s": 3.0,
+    "usage": {
+      "prompt_tokens": 2609,
+      "total_tokens": 2912,
+      "completion_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 2392
+      },
+      "reasoning_tokens": 202,
+      "completion_tokens_details": {
+        "reasoning_tokens": 202
+      }
+    }
+  },
+  {
+    "video": "12_real_cat_laser.mp4",
+    "category": "动作识别/因果推理",
+    "question": "视频中的动物在做什么？它为什么盯着那面白色柜门？",
+    "ground_truth": "一只灰猫盯着/追逐白色柜门上的红色激光笔光点。地板上有一个红色瓢虫造型的猫玩具。因果：有人在用激光笔逗猫。14秒。",
+    "answer": "视频里是一只灰色的猫，它坐在木地板上，面朝白色柜门（或冰箱侧面的白色板面），正在追逐板面上一个不断移动的小光点。\n\n具体过程是：起初它坐着仰头紧盯柜门，随着光点左右、上下移动，它不断转头、调整姿势跟随；中段它起身凑近，抬起前爪拍打柜面，甚至站立起来用双爪向上扒、扑，试图“抓住”光点；随后又回到坐姿继续盯守，结尾处再次伸爪拍向左侧的光点。旁边地上那个红色圆形猫玩具它基本没理会。\n\n它盯着柜门的原因，就是柜门上有这个移动的小亮点——从猫的反应看，它把光点当成了可以捕捉的“猎物”。光点很可能是激光笔或某种反射光形成的，但画面里看不到光点的来源，也没有出现操作的人，所以具体是什么产生的不能确定。",
+    "latency_s": 7.4,
+    "usage": {
+      "prompt_tokens": 9787,
+      "total_tokens": 10411,
+      "completion_tokens": 624,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 9568
+      },
+      "reasoning_tokens": 427,
+      "completion_tokens_details": {
+        "reasoning_tokens": 427
+      }
+    }
+  },
+  {
+    "video": "13_real_basketball_dunks.mp4",
+    "category": "动作识别/事件计数",
+    "question": "这是什么运动场景？发生了几次扣篮？",
+    "ground_truth": "室内篮球赛（高中比赛，有观众和裁判）。连续两次扣篮(back-to-back dunks)。19秒。",
+    "answer": "这是**室内篮球比赛**场景：体育馆内观众席坐满，场边有替补席和穿条纹衫的裁判，白衣队与深色球衣队对抗。\n\n画面中可辨认出 **2 次扣篮**：\n1. **开场时**，右侧篮下一名白衣球员起跳，将球扣进篮筐，随后球穿网落下；\n2. **结尾时**，一名白衣球员从左侧快速运球推进，冲到篮下起跳完成快攻扣篮。\n\n中间时段主要是球员跑动、转换进攻和裁判移动，没有看到新的扣篮。视频画面较模糊，第一次扣篮的动作细节没有第二次清晰。",
+    "latency_s": 13.3,
+    "usage": {
+      "prompt_tokens": 9780,
+      "total_tokens": 11036,
+      "completion_tokens": 1256,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 9568
+      },
+      "reasoning_tokens": 1118,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1118
+      }
+    }
+  },
+  {
+    "video": "14_real_street_traffic_30s.mp4",
+    "category": "场景理解/计数",
+    "question": "描述这个场景：在什么地方？有哪些人和车辆？",
+    "ground_truth": "欧洲城市鹅卵石铺装的街道/广场（卢布尔雅那），白天。有行人走动、一辆白色厢式货车、穿橙色工作服的清洁工推着清扫车、街灯和历史建筑。30秒。",
+    "answer": "**地点**：这是一处欧洲城市中心的鹅卵石广场兼步行街，地面铺有环形花纹。沿街是米黄、浅色的古典多层建筑，拱形门窗、黑色店面，挂着旗帜和红色横幅，还有带花篮的复古路灯；右侧可见白色石栏杆和收着遮阳伞的露天咖啡座，像是河岸或桥边。店铺和车身上的文字是斯洛文尼亚语（如“VSAK DAN”“SVEŽE & OKUSNO”“MESTNA DOSTAVA”），镜头最后还能看到绿树山丘上的城堡塔楼和钟楼，因此很可能在斯洛文尼亚、形似卢布尔雅那老城一带，但具体地点无法仅凭画面确认。\n\n**人物**：\n- 一名穿橙色反光背心、绿色裤子和帽子的清洁工人，推着装有扫帚、水桶的绿色清洁车沿街前行；\n- 一名白衣浅色裤子的男子在路灯、垃圾桶旁持帚清扫，随后快步跑向背景的白色货车；\n- 先后有骑车人穿过广场（开头一名黑衣骑车人从前景经过，另有一人骑向桥的方向）；\n- 一名戴白色帽子、背黑色背包的行人横穿广场，另有一名灰衣行人提着黄色袋子走过；\n- 远处栏杆和咖啡座附近还有些模糊人影，细节看不清。\n\n**车辆**：\n- 一辆印有“MESTNA DOSTAVA”和“080 12 66”字样的白色小型配送货车从左侧驶入，穿过广场后向右驶离；\n- 背景桥边停着一辆白色大厢式货车，沿街还停有两辆白色厢式货车；\n- 远处广场可见黑色和白色轿车，加上上述自行车。\n\n镜头整体向左缓慢摇摄，从广场、桥边扫向沿街建筑，画面起初偏暗随后变亮。",
+    "latency_s": 13.7,
+    "usage": {
+      "prompt_tokens": 9782,
+      "total_tokens": 11169,
+      "completion_tokens": 1387,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 9568
+      },
+      "reasoning_tokens": 1003,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1003
+      }
+    }
+  },
+  {
+    "video": "15_real_cooking_long_with_audio.mp4",
+    "category": "长视频摘要/步骤理解",
+    "question": "视频展示了什么食物的制作过程？按顺序总结主要步骤。",
+    "ground_truth": "制作荷兰小松饼poffertjes：铜制多孔煎盘上倒入面糊→煎至成型→用工具翻面→出锅装盘。摊位场景，厨师穿白衣红围裙。132秒，含音频（可同时测ASR）。",
+    "answer": "视频展示的是**荷兰传统小松饼 Poffertjes（荷兰小煎饼）**的制作，背景招牌上也能看到“POFFERTJES”字样。画面从一锅正在煎制的松饼开始，主要步骤依次为：\n\n1. **翻动松饼**：厨师在带半球形凹模的专用煎盘上，用细金属工具逐个翻动、拨动小松饼，使其均匀上色。\n2. **注入新面糊**：用长嘴金属壶将面糊逐个注入空凹模，形成整齐的小圆饼，继续加热煎制。\n3. **取出并分装**：松饼煎至金黄后，用工具从模具中取出，转移到纸托或小纸盒中，由另一名工作人员整理分装。\n4. **撒料待售**：最后在成品表面用撒料瓶撒料。具体配料看不清，不能确定是否为糖粉；随后又开始下一轮煎制。",
+    "latency_s": 18.8,
+    "usage": {
+      "prompt_tokens": 9784,
+      "total_tokens": 11655,
+      "completion_tokens": 1871,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "image_tokens": 9568
+      },
+      "reasoning_tokens": 1673,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1673
+      }
+    }
+  },
+  {
+    "id": "16",
+    "videos": [
+      "02_ball_left_to_right.mp4",
+      "03_ball_right_to_left.mp4"
+    ],
+    "category": "同轮多视频/对比",
+    "question": "这里有两个视频。第一个视频和第二个视频中方块的运动方向分别是什么？它们有什么不同？",
+    "ground_truth": "第一个：红色方块从左向右；第二个：蓝色方块从右向左。方向相反、颜色不同。若模型混淆两个视频的归属或只描述一个，判失败。",
+    "answer": "根据你提供的两组采样帧，我无法可靠地判断出运动方向，原因如下：\n\n- **第一个视频**：白色背景中有一个**红色方块**，位于画面左侧中部、紧贴左边缘。从 00:00:00.000 到 00:00:04.500 的各帧来看，它的位置没有可见变化。\n- **第二个视频**：画面布局相同，只是方块为**蓝色**。各采样帧之间同样看不出可辨别的位置移动。\n\n**两者的不同**：目前能明确确认的不同主要是**方块颜色**（第一个为红色，第二个为蓝色）；位置、大小和背景看起来基本一致。至于运动方向或运动轨迹的差异，从这些帧中看不出来，我不能猜测。\n\n如果原视频中方块确实在运动，可能是位移太小、或采样帧未能体现出变化。你可以提供更密集的帧序列或方块逐帧坐标，我再帮你判断具体方向。",
+    "latency_s": 9.2,
+    "usage": {
+      "prompt_tokens": 5095,
+      "total_tokens": 6019,
+      "completion_tokens": 924,
+      "prompt_tokens_details": {
+        "cached_tokens": 2560,
+        "image_tokens": 4784
+      },
+      "reasoning_tokens": 731,
+      "completion_tokens_details": {
+        "reasoning_tokens": 731
+      }
+    }
+  },
+  {
+    "id": "17",
+    "videos": [
+      "06_static_no_change.mp4",
+      "04_color_change_green_to_red.mp4"
+    ],
+    "category": "同轮多视频/辨别",
+    "question": "这两个视频中，哪一个的画面发生了变化？变化是什么？",
+    "ground_truth": "第二个视频有变化（背景从绿渐变到红）；第一个是静态橙色画面+STATIC文字，无变化。测能否正确定位到具体某个视频。",
+    "answer": "**第二个视频的画面发生了变化。**\n\n- **第一个视频**：全程画面保持一致，都是橙黄色背景，中央显示白色大写英文“STATIC”，没有看到明显的画面变化。\n- **第二个视频**：画面是没有文字和物体的纯色背景，颜色随时间推移发生变化——开始为绿色，随后变为暗橄榄绿（暗黄绿色），接着转为红褐/橙红色，最后变成鲜红色，并一直保持鲜红色到片段结束。",
+    "latency_s": 5.1,
+    "usage": {
+      "prompt_tokens": 5086,
+      "total_tokens": 5564,
+      "completion_tokens": 478,
+      "prompt_tokens_details": {
+        "cached_tokens": 2560,
+        "image_tokens": 4784
+      },
+      "reasoning_tokens": 377,
+      "completion_tokens_details": {
+        "reasoning_tokens": 377
+      }
+    }
+  },
+  {
+    "id": "18",
+    "category": "跨轮视频记忆",
+    "turns": [
+      {
+        "video": "02_ball_left_to_right.mp4",
+        "question": "这个视频里方块是什么颜色？朝哪个方向移动？"
+      },
+      {
+        "video": "03_ball_right_to_left.mp4",
+        "question": "这个新视频里方块的运动方向，和上一轮那个视频相比是相同还是相反？两个方块分别是什么颜色？"
+      }
+    ],
+    "ground_truth": "第1轮：红色，从左向右。第2轮：相反方向；上一个红色、这个蓝色。测第二轮时第一个视频的信息是否还能访问（上下文中的视频token是否保留）。",
+    "turns_result": [
+      {
+        "question": "这个视频里方块是什么颜色？朝哪个方向移动？",
+        "answer": "方块是**红色**的，位于画面左侧、贴近左边缘，背景为白色。\n\n从我能看到的这些画面（00:00:00 到 00:00:04.500）来看，方块的位置基本没有变化，**没有可见的移动**，因此无法判断它朝哪个方向运动；如果视频中确实有移动，也没有在这些帧里体现出来。",
+        "latency_s": 3.0,
+        "usage": {
+          "prompt_tokens": 2608,
+          "total_tokens": 2902,
+          "completion_tokens": 294,
+          "prompt_tokens_details": {
+            "cached_tokens": 2560,
+            "image_tokens": 2392
+          },
+          "reasoning_tokens": 208,
+          "completion_tokens_details": {
+            "reasoning_tokens": 208
+          }
+        }
+      },
+      {
+        "question": "这个新视频里方块的运动方向，和上一轮那个视频相比是相同还是相反？两个方块分别是什么颜色？",
+        "answer": "从提供的画面帧看，两个方块都**没有可见的位置变化**，因此无法判断运动方向，也不能比较为“相同”或“相反”。\n\n颜色分别是：\n- 上一轮视频：**红色**\n- 这一轮视频：**蓝色**",
+        "latency_s": 3.0,
+        "usage": {
+          "prompt_tokens": 5218,
+          "total_tokens": 5452,
+          "completion_tokens": 234,
+          "prompt_tokens_details": {
+            "cached_tokens": 2560,
+            "image_tokens": 4784
+          },
+          "reasoning_tokens": 172,
+          "completion_tokens_details": {
+            "reasoning_tokens": 172
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "category": "跨轮视频记忆/长间隔",
+    "turns": [
+      {
+        "video": "12_real_cat_laser.mp4",
+        "question": "简要描述这个视频。"
+      },
+      {
+        "video": "13_real_basketball_dunks.mp4",
+        "question": "简要描述这个视频。"
+      },
+      {
+        "question": "不看新视频，回答：第一个视频里的动物是什么？它在追什么？第二个视频是什么运动？"
+      }
+    ],
+    "ground_truth": "第一个视频：灰猫，追激光笔红色光点（柜门上）；第二个：篮球（扣篮）。第3轮无新视频，纯考跨轮记忆，编造细节即失败。",
+    "turns_result": [
+      {
+        "question": "简要描述这个视频。",
+        "answer": "室内固定镜头下，一只灰黑色的猫坐在木地板上，紧盯着白色柜面上不断移动的小光点（疑似激光笔光点），转动头部追踪，并多次起身抬爪拍打、双爪扒抓柜面，试图捕捉光点。画面右侧地上放着一个红色圆形转盘猫玩具，旁边可见木质椅架，左侧是银色冰箱。",
+        "latency_s": 5.8,
+        "usage": {
+          "prompt_tokens": 9777,
+          "total_tokens": 10277,
+          "completion_tokens": 500,
+          "prompt_tokens_details": {
+            "cached_tokens": 9728,
+            "image_tokens": 9568
+          },
+          "reasoning_tokens": 413,
+          "completion_tokens_details": {
+            "reasoning_tokens": 413
+          }
+        }
+      },
+      {
+        "question": "简要描述这个视频。",
+        "answer": "固定远景拍摄一场室内篮球赛，看台坐满观众，画面较模糊。开场，白衣球员在右侧篮下跃起攻筐，球落向篮筐附近；随后深色球衣队（可见13号）持球向左侧快速推进，双方球员陆续跑出画面，场上短暂只剩裁判和工作人员走动。后半段，一名白衣球员从左侧持球长途奔袭，直冲右侧篮下高高跃起上篮，动作似要扣篮，裁判和场边人员随即举手示意。因画面模糊且部分过程在镜头外，无法确认两次进攻是否得分。",
+        "latency_s": 8.5,
+        "usage": {
+          "prompt_tokens": 19546,
+          "total_tokens": 20315,
+          "completion_tokens": 769,
+          "prompt_tokens_details": {
+            "cached_tokens": 9728,
+            "image_tokens": 19136
+          },
+          "reasoning_tokens": 639,
+          "completion_tokens_details": {
+            "reasoning_tokens": 639
+          }
+        }
+      },
+      {
+        "question": "不看新视频，回答：第一个视频里的动物是什么？它在追什么？第二个视频是什么运动？",
+        "answer": "第一个视频里的动物是一只猫，它在追白色柜面上移动的小光点，疑似激光笔光点。第二个视频是篮球运动，画面呈现的是一场室内篮球比赛。",
+        "latency_s": 3.3,
+        "usage": {
+          "prompt_tokens": 19718,
+          "total_tokens": 19896,
+          "completion_tokens": 178,
+          "prompt_tokens_details": {
+            "cached_tokens": 19456,
+            "image_tokens": 19136
+          },
+          "reasoning_tokens": 128,
+          "completion_tokens_details": {
+            "reasoning_tokens": 128
+          }
+        }
+      }
+    ]
+  }
+]

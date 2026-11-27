@@ -1,0 +1,122 @@
+[
+  {
+    "case": "short_in_short_out",
+    "input_tokens": 128,
+    "output_tokens": 128,
+    "num_prompts": 50,
+    "request_rate": 8,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/01_short_in_short_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/01_short_in_short_out.jsonl"
+  },
+  {
+    "case": "short_in_long_out",
+    "input_tokens": 128,
+    "output_tokens": 1024,
+    "num_prompts": 30,
+    "request_rate": 4,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/02_short_in_long_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/02_short_in_long_out.jsonl"
+  },
+  {
+    "case": "medium_in_short_out",
+    "input_tokens": 1024,
+    "output_tokens": 128,
+    "num_prompts": 30,
+    "request_rate": 4,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/03_medium_in_short_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/03_medium_in_short_out.jsonl"
+  },
+  {
+    "case": "medium_in_medium_out",
+    "input_tokens": 1024,
+    "output_tokens": 1024,
+    "num_prompts": 20,
+    "request_rate": 4,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/04_medium_in_medium_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/04_medium_in_medium_out.jsonl"
+  },
+  {
+    "case": "long_in_short_out",
+    "input_tokens": 4096,
+    "output_tokens": 128,
+    "num_prompts": 15,
+    "request_rate": 2,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/05_long_in_short_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/05_long_in_short_out.jsonl"
+  },
+  {
+    "case": "long_in_long_out",
+    "input_tokens": 4096,
+    "output_tokens": 1024,
+    "num_prompts": 15,
+    "request_rate": 2,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/06_long_in_long_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/06_long_in_long_out.jsonl"
+  },
+  {
+    "case": "8k_in_2k_out",
+    "input_tokens": 8192,
+    "output_tokens": 2048,
+    "num_prompts": 10,
+    "request_rate": 2,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/07_8k_in_2k_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/07_8k_in_2k_out.jsonl"
+  },
+  {
+    "case": "8k_in_4k_out",
+    "input_tokens": 8192,
+    "output_tokens": 4096,
+    "num_prompts": 10,
+    "request_rate": 2,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/08_8k_in_4k_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/08_8k_in_4k_out.jsonl"
+  },
+  {
+    "case": "16k_in_2k_out",
+    "input_tokens": 16384,
+    "output_tokens": 2048,
+    "num_prompts": 10,
+    "request_rate": 2,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/09_16k_in_2k_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/09_16k_in_2k_out.jsonl"
+  },
+  {
+    "case": "16k_in_4k_out",
+    "input_tokens": 16384,
+    "output_tokens": 4096,
+    "num_prompts": 8,
+    "request_rate": 2,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/10_16k_in_4k_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/10_16k_in_4k_out.jsonl"
+  },
+  {
+    "case": "24k_in_2k_out",
+    "input_tokens": 24576,
+    "output_tokens": 2048,
+    "num_prompts": 6,
+    "request_rate": 1,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/11_24k_in_2k_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/11_24k_in_2k_out.jsonl"
+  },
+  {
+    "case": "24k_in_4k_out",
+    "input_tokens": 24576,
+    "output_tokens": 4096,
+    "num_prompts": 6,
+    "request_rate": 1,
+    "return_code": 1,
+    "log_path": "bench_results/random_matrix/20260423_133429/logs/12_24k_in_4k_out.log",
+    "jsonl_path": "bench_results/random_matrix/20260423_133429/jsonl/12_24k_in_4k_out.jsonl"
+  }
+]

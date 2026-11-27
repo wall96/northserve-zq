@@ -1,0 +1,10 @@
+Real videos sourced from Wikimedia Commons (CC licenses):
+- 12: "Cat playing with a laser pointer.webm"
+- 13: "Jabari Parker IHSA back-to-back dunks.oggtheora.ogv"
+- 14: "Road traffic on Stritarjeva street.webm" (trimmed to 30s)
+- 15: "How to cook Poffertjes for fast Money..webm"
+See each file's Commons page for exact license/author. For internal testing use.
+
+Movie clips (20-23) are short excerpts (14-18s) cut from a user-provided film file
+("欢迎来龙餐馆"), used solely for internal model evaluation. The source copy carries
+third-party watermarks; these clips should not be redistributed.

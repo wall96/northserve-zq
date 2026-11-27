@@ -1,0 +1,53 @@
+{
+  "base_url": "http://10.51.6.33:38848/v1",
+  "endpoint": "http://10.51.6.33:38848/v1/chat/completions",
+  "model": "moonshotai/Kimi-K3",
+  "video_files": [
+    "/root/zq/kimi-k3/kimi-video-tests/14_real_street_traffic_30s.mp4",
+    "/root/zq/kimi-k3/kimi-video-tests/14_real_street_traffic_30s.mp4"
+  ],
+  "video_sizes_bytes": [
+    5152351,
+    5152351
+  ],
+  "concurrency": 2,
+  "duration_limit_s": 30.0,
+  "requests_limit": null,
+  "overall_elapsed_s": 35.5,
+  "total_requests": 4,
+  "error_count": 0,
+  "results": [
+    {
+      "seq": 1,
+      "worker": 1,
+      "started_at": "2026-09-21T19:31:40+0800",
+      "status_code": 200,
+      "latency_s": 16.48,
+      "answer_preview": "**视频 1（第一个视频）：**\n\n视频展示了一处欧洲城市广场（从画面中的斯洛文尼亚语标识如\"VSAK DAN\"\"SVEŽE & OKUSNO\"\"MESTNA DOSTAVA\"及远处山上的城堡判断，可能是斯洛文尼亚卢布尔雅那市中心）。主要内容按时间顺序如下：\n\n- **开头**：画面从黑屏转入铺有环形图案石板的广场。左侧是一栋浅色建筑，拱形门洞配黑色遮阳篷，篷上有白色奔马标志。一名穿橙色反光背心、"
+    },
+    {
+      "seq": 2,
+      "worker": 2,
+      "started_at": "2026-09-21T19:31:40+0800",
+      "status_code": 200,
+      "latency_s": 18.86,
+      "answer_preview": "## 视频1（第一个视频）\n\n视频展示了一处欧洲城市广场（从画面文字\" VSAK DAN\"\"SVEŽE & OKUSNO\"\"MESTNA DOSTAVA\"及远处山上的城堡判断，可能是斯洛文尼亚卢布尔雅那）的清晨街景，镜头缓慢向左平移：\n\n- **开场画面**：铺有环形图案鹅卵石的广场，左侧是带拱形门和黑色遮阳篷（上有白色奔马标志）的浅色建筑，背景为黄色多层建筑，路边停着一辆白色厢式货车。\n- **"
+    },
+    {
+      "seq": 3,
+      "worker": 1,
+      "started_at": "2026-09-21T19:31:57+0800",
+      "status_code": 200,
+      "latency_s": 18.35,
+      "answer_preview": "**视频 1（第一段）：**\n\n画面展示了一个欧洲城市广场的清晨或白天景象，地面铺有环形图案的鹅卵石。\n\n- 开场：一名骑自行车的人从镜头前经过；一名身穿橙色反光背心、绿色工作裤的清洁工推着绿色清洁车沿建筑行走；另有一人在垃圾桶旁清扫地面。背景中停着一辆白色厢式货车。\n- 一辆车身印有\"DOSTAVA\"\"MESTNA DOSTAVA\"字样和电话号码\"080 12 66\"的白色小型送货车从左侧驶入广"
+    },
+    {
+      "seq": 4,
+      "worker": 2,
+      "started_at": "2026-09-21T19:31:59+0800",
+      "status_code": 200,
+      "latency_s": 16.67,
+      "answer_preview": "# 视频内容描述\n\n## 视频一（第一个视频）\n\n视频展示了一处欧洲城市广场（从招牌文字\"**VSAK DAN**\"、\"**SVEŽE & OKUSNO**\"、\"**MESTNA DOSTAVA**\"等斯洛文尼亚语及背景山上的城堡判断，应为斯洛文尼亚卢布尔雅那市中心）的清晨街景：\n\n- **开场画面**：铺有环形图案石板的广场上，一名骑自行车的人经过，一名身穿橙色反光背心、绿色裤子的清洁工推着绿色"
+    }
+  ]
+}

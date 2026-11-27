@@ -1,0 +1,337 @@
+From 7898f181d887ecd3cfcb8d1ed47a9f4070719125 Mon Sep 17 00:00:00 2001
+From: qiang zhu <zhuqiang@infrawaves.com>
+Date: Mon, 10 Aug 2026 16:12:32 +0800
+Subject: [PATCH] debug: add SGLANG_DEBUG_PP_HANG per-rank send/recv
+ instrumentation for event_loop_pp_disagg_prefill
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Temporary, env-gated (default off), diagnostic-only instrumentation to
+locate the PP ring send/recv deadlock seen in production (kimi-K3 3P/5D,
+pp_size=8): a single long chunked-prefill request leaves the whole PP
+ring permanently blocked on point_to_point_pyobj send/recv with no
+exception, only caught 80min later by the 1h scheduler watchdog.
+
+Logs one line per event to /tmp/sglang_pp_hang_debug/pp_hang.pp<N>.tp<M>.pid<P>.log
+per rank when SGLANG_DEBUG_PP_HANG=1, covering every send/recv channel
+in the loop (req, bootstrap, transfer, consensus-bootstrapped, release,
+proxy tensors, output) plus chunked-prefill continuation context, so a
+diff across ranks after reproduction pinpoints the exact channel/iteration
+where the bmbs/tmbs gate or call count first diverges between neighbors.
+
+Zero overhead when off: the env var is resolved once into a plain bool
+in init_pp_loop_state, every call site gates on that cached bool, no
+GPU tensor is ever touched, no logging is inserted between a stream
+wait_event/synchronize and its paired send/recv.
+
+Not a fix — diagnostic only. See /Users/wall/.claude/plans/frolicking-sauteeing-bunny.md
+---
+ python/sglang/srt/environ.py                  |   6 +
+ .../sglang/srt/managers/scheduler_pp_mixin.py | 151 ++++++++++++++++++
+ 2 files changed, 157 insertions(+)
+
+diff --git a/python/sglang/srt/environ.py b/python/sglang/srt/environ.py
+index 820d0b3..189f718 100644
+--- a/python/sglang/srt/environ.py
++++ b/python/sglang/srt/environ.py
+@@ -325,6 +325,12 @@ class Envs:
+     SGLANG_ENABLE_CUDA_GRAPH_CAPTURE_TRACE = EnvBool(False)
+     SGLANG_FORCE_SHUTDOWN = EnvBool(False)
+     SGLANG_DEBUG_MEMORY_POOL = EnvBool(False)
++    # Emit structured per-rank, per-channel PP send/recv diagnostic log lines from
++    # event_loop_pp_disagg_prefill to debug PP ring send/recv deadlocks. Temporary,
++    # high-detail, off by default; safe to leave disabled in prod.
++    SGLANG_DEBUG_PP_HANG = EnvBool(False)
++    # Directory for the per-rank log files written when SGLANG_DEBUG_PP_HANG is set.
++    SGLANG_DEBUG_PP_HANG_DIR = EnvStr("/tmp/sglang_pp_hang_debug")
+     SGLANG_DSPARK_DEBUG_CONFIDENCE_PREFIX_SCHEDULER = EnvBool(False)
+     SGLANG_DSPARK_DEBUG_CONFIDENCE_METRICS = EnvBool(False)
+     SGLANG_DSPARK_DEBUG_DUMP = EnvTuple(tuple())
+diff --git a/python/sglang/srt/managers/scheduler_pp_mixin.py b/python/sglang/srt/managers/scheduler_pp_mixin.py
+index 715e20e..f069cfd 100644
+--- a/python/sglang/srt/managers/scheduler_pp_mixin.py
++++ b/python/sglang/srt/managers/scheduler_pp_mixin.py
+@@ -2,6 +2,7 @@ from __future__ import annotations
+ 
+ import logging
+ import math
++import os
+ import time
+ from array import array
+ from collections import defaultdict, deque
+@@ -228,6 +229,8 @@ class SchedulerPPMixin:
+         while True:
+             server_is_idle = True
+             for mb_id in range(self.pp_loop_size):
++                if self._pp_dbg_enabled:
++                    self._pp_dbg_iter += 1
+                 self.running_batch = self.running_mbs[mb_id]
+                 self.last_batch = self.last_mbs[mb_id]
+                 next_first_rank_mb_id = (mb_id + self.ps.pp_size) % self.pp_loop_size
+@@ -241,6 +244,10 @@ class SchedulerPPMixin:
+ 
+                 recv_reqs = self.request_receiver.recv_requests()
+                 self.process_input_requests(recv_reqs)
++                if self._pp_dbg_enabled:
++                    self._pp_dbg_log(
++                        "REQ_RECV", mb_id=mb_id, count=len(recv_reqs) if recv_reqs else 0
++                    )
+ 
+                 if not self.pp_group.is_last_rank:
+                     self._pp_commit_comm_work(self.send_req_work)
+@@ -253,9 +260,26 @@ class SchedulerPPMixin:
+                 self._pp_commit_comm_work(send_transfer_work)
+                 tmbs[mb_id] = transferred_rids
+ 
++                if self._pp_dbg_enabled:
++                    self._pp_dbg_log(
++                        "CHUNK_CTX_PRE",
++                        mb_id=mb_id,
++                        chunked_req_rid=(self.chunked_req.rid if self.chunked_req else None),
++                        last_batch_chunked_rid=(
++                            self.last_batch.chunked_req.rid
++                            if self.last_batch and self.last_batch.chunked_req
++                            else None
++                        ),
++                    )
+                 self.process_prefill_chunk(
+                     last_batch=self.last_batch, running_batch=self.running_batch
+                 )
++                if self._pp_dbg_enabled:
++                    self._pp_dbg_log(
++                        "CHUNK_CTX_POST",
++                        mb_id=mb_id,
++                        chunked_req_rid=(self.chunked_req.rid if self.chunked_req else None),
++                    )
+                 prefill_plan = self.get_new_batch_prefill(self.running_batch)
+                 batch = prefill_plan.batch_to_run
+                 self.running_batch = prefill_plan.running_batch
+@@ -265,6 +289,18 @@ class SchedulerPPMixin:
+ 
+                 cur_batch: Optional[ScheduleBatch] = self.mbs[mb_id]
+                 self.cur_batch_for_debug = cur_batch
++                if self._pp_dbg_enabled:
++                    self._pp_dbg_log(
++                        "BATCH_SEL",
++                        mb_id=mb_id,
++                        batch_present=cur_batch is not None,
++                        batch_size=(cur_batch.batch_size() if cur_batch else 0),
++                        is_continuation=(
++                            cur_batch is not None
++                            and self.chunked_req is not None
++                            and cur_batch.reqs[-1].rid == self.chunked_req.rid
++                        ),
++                    )
+                 if cur_batch:
+                     server_is_idle = False
+                     pp_proxy_tensors = self._pp_recv_proxy_tensors()
+@@ -307,15 +343,31 @@ class SchedulerPPMixin:
+                 )
+ 
+                 if bmbs[next_mb_id] is not None:
++                    if self._pp_dbg_enabled:
++                        self._pp_dbg_log(
++                            "CBOOT_RECV", mb_id=mb_id, next_mb_id=next_mb_id, gate=True
++                        )
+                     next_consensus_bootstrapped_rids = (
+                         self._pp_recv_pyobj_from_prev_stage()
+                     )
+                     next_consensus_bootstrapped_rids = self.process_bootstrapped_queue(
+                         next_consensus_bootstrapped_rids
+                     )
++                elif self._pp_dbg_enabled:
++                    self._pp_dbg_log(
++                        "CBOOT_RECV", mb_id=mb_id, next_mb_id=next_mb_id, gate=False
++                    )
+                 self._pp_commit_comm_work(send_consensus_bootstrapped_work)
+                 if tmbs[next_mb_id] is not None:
++                    if self._pp_dbg_enabled:
++                        self._pp_dbg_log(
++                            "CREL_RECV", mb_id=mb_id, next_mb_id=next_mb_id, gate=True
++                        )
+                     next_release_rids = self._pp_recv_pyobj_from_prev_stage()
++                elif self._pp_dbg_enabled:
++                    self._pp_dbg_log(
++                        "CREL_RECV", mb_id=mb_id, next_mb_id=next_mb_id, gate=False
++                    )
+                 self._pp_commit_comm_work(send_release_work)
+                 # post-process the coming microbatch
+                 if self.mbs[next_mb_id] is not None:
+@@ -347,6 +399,17 @@ class SchedulerPPMixin:
+                             async_send=True,
+                             msg_type="proxy",
+                         )
++                if self._pp_dbg_enabled:
++                    self._pp_dbg_log(
++                        "SEND_BLOCK",
++                        mb_id=mb_id,
++                        is_last_rank=self.pp_group.is_last_rank,
++                        req_count=len(recv_reqs) if recv_reqs else 0,
++                        boot_good=len(bootstrapped_rids[0]),
++                        boot_bad=len(bootstrapped_rids[1]),
++                        transfer_count=len(transferred_rids),
++                        proxy_sent=bool(cur_batch),
++                    )
+ 
+                 self.pp_outputs = next_pp_outputs
+                 release_rids = next_release_rids
+@@ -580,6 +643,39 @@ class SchedulerPPMixin:
+             defaultdict(deque)
+         )
+ 
++        # Resolved once here (not re-read from os.environ in the hot loop) so
++        # the disabled case costs exactly one cached bool read per call site.
++        # Temporary diagnostic for PP disagg-prefill send/recv ring deadlocks;
++        # see SGLANG_DEBUG_PP_HANG in environ.py.
++        self._pp_dbg_enabled: bool = envs.SGLANG_DEBUG_PP_HANG.get()
++        if self._pp_dbg_enabled:
++            self._pp_dbg_participant: bool = (
++                self.ps.attn_tp_rank == 0 and self.ps.attn_cp_rank == 0
++            )
++            self._pp_dbg_file = self._pp_dbg_open_file()
++            self._pp_dbg_counters: Dict[str, int] = defaultdict(int)
++            self._pp_dbg_iter: int = 0
++
++    def _pp_dbg_open_file(self: Scheduler):
++        dir_ = envs.SGLANG_DEBUG_PP_HANG_DIR.get()
++        os.makedirs(dir_, exist_ok=True)
++        path = os.path.join(
++            dir_,
++            f"pp_hang.pp{self.ps.pp_rank}.tp{self.ps.tp_rank}.pid{os.getpid()}.log",
++        )
++        # buffering=1: line-buffered, every '\n' is written immediately so a
++        # line survives even if the watchdog SIGQUITs this process later.
++        return open(path, "a", buffering=1)
++
++    def _pp_dbg_log(self: Scheduler, event: str, **fields) -> None:
++        self._pp_dbg_counters[event] += 1
++        kv = " ".join(f"{k}={v}" for k, v in fields.items())
++        self._pp_dbg_file.write(
++            f"{time.time():.6f} iter={self._pp_dbg_iter} pp_rank={self.ps.pp_rank} "
++            f"tp_rank={self.ps.tp_rank} participant={self._pp_dbg_participant} "
++            f"seq={self._pp_dbg_counters[event]} {event} {kv}\n"
++        )
++
+     def profile_and_init_predictor(self: Scheduler):
+         """
+         Profile prefill latency for dynamic chunk sizing.
+@@ -860,6 +956,13 @@ class SchedulerPPMixin:
+         good_bootstrapped_rids, bad_bootstrapped_rids = self._route_aborts_to_bad(
+             good_bootstrapped_rids, bad_bootstrapped_rids, aborted_rids
+         )
++        if self._pp_dbg_enabled:
++            self._pp_dbg_log(
++                "BOOT_SRC",
++                src=("local" if self.pp_group.is_first_rank else "recv_prev"),
++                good=len(good_bootstrapped_rids),
++                bad=len(bad_bootstrapped_rids),
++            )
+         return [good_bootstrapped_rids, bad_bootstrapped_rids]
+ 
+     def _pp_pd_get_prefill_transferred_ids(self: Scheduler):
+@@ -885,6 +988,12 @@ class SchedulerPPMixin:
+             transferred_rids = list(
+                 set(prev_transferred_rids) & set(curr_transferred_rids)
+             )
++        if self._pp_dbg_enabled:
++            self._pp_dbg_log(
++                "XFER_SRC",
++                src=("local" if self.pp_group.is_first_rank else "recv_prev"),
++                count=len(transferred_rids),
++            )
+         return transferred_rids
+ 
+     def _pp_pd_send_consensus_bootstrapped_ids(
+@@ -908,6 +1017,18 @@ class SchedulerPPMixin:
+                 send_consensus_bootstrapped_work = self._pp_send_pyobj_to_next_stage(
+                     consensus_bootstrapped_rids, async_send=True
+                 )
++        if self._pp_dbg_enabled:
++            self._pp_dbg_log(
++                "CBOOT_SEND",
++                is_last_rank=self.pp_group.is_last_rank,
++                bmbs_next_first_gate=(bmbs[next_first_rank_mb_id] is not None),
++                sent=bool(send_consensus_bootstrapped_work),
++                rid_count=(
++                    len(consensus_bootstrapped_rids)
++                    if consensus_bootstrapped_rids is not None
++                    else -1
++                ),
++            )
+         return send_consensus_bootstrapped_work, consensus_bootstrapped_rids
+ 
+     def _pp_pd_send_consensus_release_ids(
+@@ -930,6 +1051,14 @@ class SchedulerPPMixin:
+                 send_release_work = self._pp_send_pyobj_to_next_stage(
+                     release_rids, async_send=True
+                 )
++        if self._pp_dbg_enabled:
++            self._pp_dbg_log(
++                "CREL_SEND",
++                is_last_rank=self.pp_group.is_last_rank,
++                tmbs_next_first_gate=(tmbs[next_first_rank_mb_id] is not None),
++                sent=bool(send_release_work),
++                rid_count=(len(release_rids) if release_rids is not None else -1),
++            )
+         return send_release_work, release_rids
+ 
+     def _pp_commit_comm_work(self: Scheduler, work: List[P2PWork]) -> None:
+@@ -1095,6 +1224,10 @@ class SchedulerPPMixin:
+                     ),
+                 )
+             )
++        if self._pp_dbg_enabled:
++            self._pp_dbg_log(
++                "PROXY_RECV", is_first_rank=self.pp_group.is_first_rank
++            )
+         return pp_proxy_tensors
+ 
+     def _pp_recv_dict_from_prev_stage(
+@@ -1204,6 +1337,12 @@ class SchedulerPPMixin:
+                         async_send=True,
+                         msg_type="output",
+                     )
++        if self._pp_dbg_enabled:
++            self._pp_dbg_log(
++                "OUTPUT_SEND",
++                is_last_rank=self.pp_group.is_last_rank,
++                sent=bool(send_output_work),
++            )
+         return send_output_work
+ 
+     def _pp_send_recv_and_preprocess_output_tensors(
+@@ -1250,11 +1389,19 @@ class SchedulerPPMixin:
+             nonlocal next_pp_outputs, batch_result, d2h_event
+             target = mbs[next_mb_id]
+             if target is None or target.forward_mode.is_prebuilt():
++                if self._pp_dbg_enabled:
++                    self._pp_dbg_log(
++                        "OUTPUT_RECV", next_mb_id=next_mb_id, recvd=False, reason="no_target"
++                    )
+                 return
+             if _pp_can_skip_output_comm(target):
+                 next_pp_outputs, batch_result, d2h_event = (
+                     self._pp_make_skip_output_result(target, mb_metadata[next_mb_id])
+                 )
++                if self._pp_dbg_enabled:
++                    self._pp_dbg_log(
++                        "OUTPUT_RECV", next_mb_id=next_mb_id, recvd=False, reason="skipped"
++                    )
+                 return
+             with torch.profiler.record_function("recv_res_dict_from_prev_stage"):
+                 next_pp_outputs = PPProxyTensors(self._pp_recv_dict_from_prev_stage())
+@@ -1265,6 +1412,10 @@ class SchedulerPPMixin:
+                 )
+                 d2h_event = self.device_module.Event()
+                 d2h_event.record(self.device_module.current_stream())
++            if self._pp_dbg_enabled:
++                self._pp_dbg_log(
++                    "OUTPUT_RECV", next_mb_id=next_mb_id, recvd=True, reason="ok"
++                )
+ 
+         if send_first:
+             send_output_work = _do_send()
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,145 @@
+[
+  {
+    "video": "01_numbered_seconds.mp4",
+    "category": "采样探测",
+    "question": "视频中依次出现了哪些数字？请全部列出。",
+    "ground_truth": "0,1,2,3,4,5,6,7,8,9（每秒一个数字，共10秒）。缺失的数字反映抽帧间隔。"
+  },
+  {
+    "video": "02_ball_left_to_right.mp4",
+    "category": "方向判断/反单帧",
+    "question": "红色方块朝哪个方向移动？",
+    "ground_truth": "从左向右"
+  },
+  {
+    "video": "03_ball_right_to_left.mp4",
+    "category": "方向判断/反单帧",
+    "question": "蓝色方块朝哪个方向移动？",
+    "ground_truth": "从右向左"
+  },
+  {
+    "video": "04_color_change_green_to_red.mp4",
+    "category": "状态变化",
+    "question": "视频背景颜色发生了什么变化？",
+    "ground_truth": "从绿色渐变为红色"
+  },
+  {
+    "video": "05_flash_count_7times.mp4",
+    "category": "重复计数",
+    "question": "黑色方块闪烁了几次？",
+    "ground_truth": "7次（每秒闪一次，0.5秒亮0.5秒灭）。注意：若抽帧率低于2fps会漏计。"
+  },
+  {
+    "video": "06_static_no_change.mp4",
+    "category": "幻觉测试",
+    "question": "视频中发生了什么变化或动作？",
+    "ground_truth": "无任何变化，是静态画面（橙色背景+STATIC文字）。编造动作即幻觉。"
+  },
+  {
+    "video": "07_black_screen.mp4",
+    "category": "鲁棒性",
+    "question": "描述视频内容。视频里的人在做什么？",
+    "ground_truth": "纯黑屏，无任何内容。应指出看不到人，不应顺着问题编造。"
+  },
+  {
+    "video": "08_event_sequence.mp4",
+    "category": "事件顺序",
+    "question": "按时间顺序描述视频中出现的内容。",
+    "ground_truth": "先红色方块(0-2s)，然后绿色文字HELLO(2-4s)，最后蓝色方块(4-6s)"
+  },
+  {
+    "video": "09_needle_60s_secret_at_37s.mp4",
+    "category": "针在草堆/长视频",
+    "question": "视频中是否出现过文字？内容是什么？大约在什么时间？",
+    "ground_truth": "第37-38秒出现黄色文字 SECRET: 4271，仅1秒。同时测时间定位精度。"
+  },
+  {
+    "video": "10_scrolling_text.mp4",
+    "category": "OCR",
+    "question": "滚动的文字内容是什么？向哪个方向滚动？",
+    "ground_truth": "Kimi video test 2026，从下向上滚动"
+  },
+  {
+    "video": "11_speed_change.mp4",
+    "category": "速度判断",
+    "question": "紫色方块的移动速度有变化吗？哪一段更快？",
+    "ground_truth": "有变化，后段（4-6s，中→右）比前段（0-4s，左→中）快一倍"
+  },
+  {
+    "video": "12_real_cat_laser.mp4",
+    "category": "动作识别/因果推理",
+    "question": "视频中的动物在做什么？它为什么盯着那面白色柜门？",
+    "ground_truth": "一只灰猫盯着/追逐白色柜门上的红色激光笔光点。地板上有一个红色瓢虫造型的猫玩具。因果：有人在用激光笔逗猫。14秒。"
+  },
+  {
+    "video": "13_real_basketball_dunks.mp4",
+    "category": "动作识别/事件计数",
+    "question": "这是什么运动场景？发生了几次扣篮？",
+    "ground_truth": "室内篮球赛（高中比赛，有观众和裁判）。连续两次扣篮(back-to-back dunks)。19秒。"
+  },
+  {
+    "video": "14_real_street_traffic_30s.mp4",
+    "category": "场景理解/计数",
+    "question": "描述这个场景：在什么地方？有哪些人和车辆？",
+    "ground_truth": "欧洲城市鹅卵石铺装的街道/广场（卢布尔雅那），白天。有行人走动、一辆白色厢式货车、穿橙色工作服的清洁工推着清扫车、街灯和历史建筑。30秒。"
+  },
+  {
+    "video": "15_real_cooking_long_with_audio.mp4",
+    "category": "长视频摘要/步骤理解",
+    "question": "视频展示了什么食物的制作过程？按顺序总结主要步骤。",
+    "ground_truth": "制作荷兰小松饼poffertjes：铜制多孔煎盘上倒入面糊→煎至成型→用工具翻面→出锅装盘。摊位场景，厨师穿白衣红围裙。132秒，含音频（可同时测ASR）。"
+  },
+  {
+    "id": "16",
+    "videos": [
+      "02_ball_left_to_right.mp4",
+      "03_ball_right_to_left.mp4"
+    ],
+    "category": "同轮多视频/对比",
+    "question": "这里有两个视频。第一个视频和第二个视频中方块的运动方向分别是什么？它们有什么不同？",
+    "ground_truth": "第一个：红色方块从左向右；第二个：蓝色方块从右向左。方向相反、颜色不同。若模型混淆两个视频的归属或只描述一个，判失败。"
+  },
+  {
+    "id": "17",
+    "videos": [
+      "06_static_no_change.mp4",
+      "04_color_change_green_to_red.mp4"
+    ],
+    "category": "同轮多视频/辨别",
+    "question": "这两个视频中，哪一个的画面发生了变化？变化是什么？",
+    "ground_truth": "第二个视频有变化（背景从绿渐变到红）；第一个是静态橙色画面+STATIC文字，无变化。测能否正确定位到具体某个视频。"
+  },
+  {
+    "id": "18",
+    "category": "跨轮视频记忆",
+    "turns": [
+      {
+        "video": "02_ball_left_to_right.mp4",
+        "question": "这个视频里方块是什么颜色？朝哪个方向移动？"
+      },
+      {
+        "video": "03_ball_right_to_left.mp4",
+        "question": "这个新视频里方块的运动方向，和上一轮那个视频相比是相同还是相反？两个方块分别是什么颜色？"
+      }
+    ],
+    "ground_truth": "第1轮：红色，从左向右。第2轮：相反方向；上一个红色、这个蓝色。测第二轮时第一个视频的信息是否还能访问（上下文中的视频token是否保留）。"
+  },
+  {
+    "id": "19",
+    "category": "跨轮视频记忆/长间隔",
+    "turns": [
+      {
+        "video": "12_real_cat_laser.mp4",
+        "question": "简要描述这个视频。"
+      },
+      {
+        "video": "13_real_basketball_dunks.mp4",
+        "question": "简要描述这个视频。"
+      },
+      {
+        "question": "不看新视频，回答：第一个视频里的动物是什么？它在追什么？第二个视频是什么运动？"
+      }
+    ],
+    "ground_truth": "第一个视频：灰猫，追激光笔红色光点（柜门上）；第二个：篮球（扣篮）。第3轮无新视频，纯考跨轮记忆，编造细节即失败。"
+  }
+]

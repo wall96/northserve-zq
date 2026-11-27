@@ -1,0 +1,439 @@
+apiVersion: batch.volcano.sh/v1alpha1
+kind: Job
+metadata:
+  annotations:
+    JobAlias: moonshotai/Kimi-K3-3-decode
+    jobCreator: lzj
+    remark: ""
+    scheduling.volcano.sh/queue-name: qiji
+  labels:
+    app: moonshotai-Kimi-K3-3-decode
+    reclaimableByVolcano: "true"
+  name: job-8aff3e5cb0cb-20260930152513
+  namespace: qiji
+spec:
+  maxRetry: 99
+  minAvailable: 1
+  plugins:
+    env: []
+    pytorch:
+    - --master=master
+    - --worker=worker
+    - --port=30023
+    - --port-skip-container=logcollector
+    ssh: []
+    svc: []
+  policies:
+  - action: RestartJob
+    event: PodFailed
+  - action: RestartJob
+    event: PodEvicted
+  - action: RestartJob
+    event: TaskCompleted
+  priorityClassName: higher-priority-job
+  queue: qiji
+  schedulerName: volcano
+  tasks:
+  - minAvailable: 1
+    name: master
+    replicas: 1
+    template:
+      metadata:
+        annotations:
+          prometheus.io/path: /metrics
+          prometheus.io/port: "37878"
+          prometheus.io/scrape: "true"
+          sglang.ai/http-port: "37878"
+        labels:
+          app: moonshotai-Kimi-K3-3-decode
+          cluster: ""
+          model: moonshotai-Kimi-K3
+          north-job-type: serving
+          role: leader
+          sglang-role: decode
+      spec:
+        affinity:
+          podAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+            - podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: moonshotai-Kimi-K3-3-decode
+                topologyKey: leaf.ipam.infrawaves.com/ens108np0
+              weight: 100
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: moonshotai-Kimi-K3-3-decode
+              topologyKey: kubernetes.io/hostname
+        containers:
+        - args:
+          - --norc
+          - -c
+          - set -o pipefail && export HOST_IP=$(hostname -i | awk '{print $1}') &&
+            export MOONCAKE_LOCAL_HOSTNAME=${HOST_IP} && if [ "${RANK}" = "0" ]; then
+            export MASTER_IP=${HOST_IP}; else for i in $(seq 1 120); do MASTER_IP=$(getent
+            hosts ${MASTER_ADDR} 2>/dev/null | awk '{print $1}') && [ -n "${MASTER_IP}"
+            ] && break; sleep 2; done; [ -z "${MASTER_IP}" ] && echo "Cannot resolve
+            ${MASTER_ADDR}" && exit 1; export MASTER_IP; fi && unset http_proxy &&
+            unset https_proxy && export no_proxy="localhost,127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.svc.cluster.local,.cluster.local"
+            && export NO_PROXY="${no_proxy}" && echo HOST_IP=${HOST_IP} MASTER_IP=${MASTER_IP}
+            RANK=${RANK} PD_COMPONENT=decode && SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION=false
+            SGLANG_HEALTH_CHECK_TIMEOUT=600 SGLANG_SKIP_SGL_KERNEL_VERSION_CHECK=1
+            SGLANG_DISAGGREGATION_THREAD_POOL_SIZE=128 SGLANG_DISAGGREGATION_QUEUE_SIZE=128
+            PYTHONUNBUFFERED=1 python3 -m sglang.launch_server --model-path=/data/Kimi-K3
+            --served-model-name=moonshotai/Kimi-K3 --disaggregation-mode=decode --disaggregation-bootstrap-port=8998
+            --dist-init-addr=${MASTER_IP}:5757 --nnodes=1 --node-rank=${RANK} --host=${HOST_IP}
+            --port=37878 --enable-metrics --decode-log-interval=1 --watchdog-timeout=3600
+            --dist-timeout=3600 --attention-backend trtllm_mla --enable-cache-report
+            --trust-remote-code --tp-size 8 --mem-fraction-static 0.92 --disaggregation-decode-extra-slots
+            16 --disaggregation-transfer-backend mooncake --mamba-full-memory-ratio
+            0.062 --kv-cache-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16 --reasoning-parser
+            kimi_k3 --tool-call-parser kimi_k3 --disable-radix-cache --cuda-graph-max-bs
+            64 --context-length 1048576 --load-format runai_streamer --disaggregation-ib-device
+            mlx5_000,mlx5_001,mlx5_002,mlx5_003,mlx5_004,mlx5_005,mlx5_006,mlx5_007,mlx5_008,mlx5_009,mlx5_010,mlx5_011,mlx5_012,mlx5_013,mlx5_014,mlx5_015
+            --max-running-requests 100 --enable-proactive-decode-demotion --proactive-decode-demotion-cache-usage
+            0.9 --proactive-safe-cpu-demote-cache-usage 0.20 --proactive-demotion-max-input-len
+            4096 --proactive-demotion-min-output-len 8192 --proactive-demotion-recovery-duration
+            180 --disaggregation-decode-retraction-backup=ssd --mamba-radix-cache-strategy=extra_buffer
+            --hicache-storage-backend=mooncake --hicache-ratio=0.1 --load-format remote_instance
+            --remote-instance-weight-loader-seed-instance-ip 10.51.1.4 --remote-instance-weight-loader-seed-instance-service-port
+            37878 --remote-instance-weight-loader-backend transfer_engine --mm-io-worker-num
+            16 2>&1 | tee -a /var/log/vllm.log; echo $? > /var/log/exit
+          command:
+          - /bin/bash
+          env:
+          - name: PYTHONNOUSERSITE
+            value: "1"
+          - name: SGLANG_HOST_IP
+            valueFrom:
+              fieldRef:
+                fieldPath: status.podIP
+          - name: NCCL_IB_QPS_PER_CONNECTION
+            value: "8"
+          - name: NCCL_SOCKET_IFNAME
+            value: bond0
+          - name: NCCL_IB_TIMEOUT
+            value: "22"
+          - name: NCCL_IB_GID_INDEX
+            value: "3"
+          - name: NCCL_DEBUG
+            value: VERSION
+          - name: CUDA_DEVICE_MAX_CONNECTIONS
+            value: "1"
+          - name: NCCL_NVLS_ENABLE
+            value: "0"
+          - name: NCCL_IB_SPLIT_DATA_ON_QPS
+            value: "1"
+          - name: NCCL_NET_PLUGIN
+            value: none
+          - name: NCCL_IB_TC
+            value: "136"
+          - name: NCCL_IB_SL
+            value: "5"
+          - name: NCCL_MIN_NCHANNELS
+            value: "4"
+          - name: GLOO_SOCKET_IFNAME
+            value: bond0
+          - name: NCCL_IB_HCA
+            value: mlx5_000,mlx5_001,mlx5_002,mlx5_003,mlx5_004,mlx5_005,mlx5_006,mlx5_007,mlx5_008,mlx5_009,mlx5_010,mlx5_011,mlx5_012,mlx5_013,mlx5_014,mlx5_015
+          - name: NVSHMEM_IB_TRAFFIC_CLASS
+            value: "16"
+          - name: NVSHMEM_DISABLE_P2P
+            value: "0"
+          - name: NVSHMEM_IB_GID_INDEX
+            value: "3"
+          - name: NVSHMEM_IB_SL
+            value: "5"
+          - name: NVSHMEM_BOOTSTRAP_UID_SOCK_IFNAME
+            value: bond0
+          - name: NVSHMEM_HCA_LIST
+            value: mlx5_000,mlx5_001,mlx5_002,mlx5_003,mlx5_004,mlx5_005,mlx5_006,mlx5_007,mlx5_008,mlx5_009,mlx5_010,mlx5_011,mlx5_012,mlx5_013,mlx5_014,mlx5_015
+          - name: SGLANG_SET_CPU_AFFINITY
+            value: "false"
+          - name: SGL_ENABLE_JIT_DEEPGEMM
+            value: "1"
+          - name: SGLANG_SKIP_SGL_KERNEL_VERSION_CHECK
+            value: "1"
+          - name: SGLANG_DG_CACHE_DIR
+            value: /gpfs/shared_data/.deep_gemm
+          - name: DG_JIT_CACHE_DIR
+            value: /gpfs/shared_data/.deep_gemm
+          - name: SGLANG_DISAGGREGATION_WAITING_TIMEOUT
+            value: "3600"
+          - name: SGLANG_JIT_DEEPGEMM_PRECOMPILE
+            value: "false"
+          - name: USER
+            value: root
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PASSWORD
+                name: north-llm-api-secret
+          - name: REDIS_HOST
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_HOST
+                name: north-llm-api-secret
+          - name: REDIS_PORT
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_PORT
+                name: north-llm-api-secret
+          - name: REDIS_USERNAME
+            valueFrom:
+              secretKeyRef:
+                key: REDIS_USERNAME
+                name: north-llm-api-secret
+          - name: JOB_NAME
+            value: job-8aff3e5cb0cb-20260930152513
+          - name: DEPLOYMENT_UUID
+            value: 555a4771571f4cebbccb15b49e403e29
+          - name: SGLANG_MOE_COPY_WEIGHT_VIEWS_BEFORE_H2D
+            value: "1"
+          - name: GLOO_SOCKET_IFNAME
+            value: bond0
+          - name: NCCL_MNNVL_ENABLE
+            value: "1"
+          - name: NCCL_CUMEM_ENABLE
+            value: "1"
+          - name: UCX_TLS
+            value: rc,cuda_copy,cuda_ipc,self,sm
+          - name: SGLANG_ENABLE_REMOTE_INSTANCE_MR_RELEASE
+            value: "1"
+          - name: SGLANG_REMOTE_INSTANCE_IB_DEVICE
+            value: /data/rfork-nics.json
+          - name: SGLANG_REMOTE_INSTANCE_FALLBACK_LOAD_FORMAT
+            value: runai_streamer
+          - name: SGLANG_K3_VIDEO_MAX_NUM_FRAMES
+            value: "32"
+          - name: SGLANG_K3_VIDEO_MAX_INFLIGHT_FRAMES
+            value: "512"
+          - name: SGLANG_K3_VIDEO_DEBUG_LOG
+            value: "true"
+          - name: OMP_NUM_THREADS
+            value: "4"
+          - name: SGLANG_K3_VIDEO_DECODE_THREADS
+            value: "4"
+          - name: SGLANG_K3_VIDEO_MAX_QUEUE_DEPTH
+            value: "8"
+          - name: GLOG_minloglevel
+            value: "1"
+          - name: MC_LOG_LEVEL
+            value: WARNING
+          - name: MOONCAKE_MASTER
+            value: mooncake-master-online.mooncake.svc.cluster.local:50051
+          - name: MOONCAKE_TE_META_DATA_SERVER
+            value: etcd://etcd.mooncake.svc.cluster.local:2379
+          - name: MOONCAKE_PROTOCOL
+            value: rdma
+          - name: SGLANG_TIMEOUT_KEEP_ALIVE
+            value: "100"
+          - name: MOONCAKE_DEVICE
+            value: mlx5_bond_0
+          - name: MOONCAKE_GLOBAL_SEGMENT_SIZE
+            value: "0"
+          image: harbor.local.clusters/bp/lmsysorg/sglang:dev-cu13-0909-demotion-ssd-video-autotune-limitqueue-image400-rebase-main
+          imagePullPolicy: Always
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                - /bin/bash
+                - -c
+                - |
+                  QUIET_S=15
+                  DRAIN_S=$(( 3 - QUIET_S - 30 ))
+                  [ "$DRAIN_S" -lt 0 ] && DRAIN_S=0
+                  sleep "$QUIET_S"
+                  DEADLINE=$(( $(date +%s) + DRAIN_S ))
+                  while :; do
+                    N=$(curl -s -m 5 "http://127.0.0.1:37878/metrics" 2>/dev/null \
+                      | awk '/^sglang:(num_running_reqs|num_queue_reqs|num_grammar_queue_reqs|num_prefill_bootstrap_queue_reqs|num_prefill_inflight_queue_reqs|num_decode_prealloc_queue_reqs|num_decode_transfer_queue_reqs)\\{/ {s+=$NF; hit++} END{if (hit) printf "%d", s+0}')
+                    [ -z "$N" ] || [ "$N" -eq 0 ] && break
+                    [ $(( DEADLINE - $(date +%s) )) -le 0 ] && break
+                    sleep 5
+                  done
+          name: master
+          resources:
+            limits:
+              cpu: "0"
+              memory: 600Gi
+              nvidia.com/b300: "8"
+              rdma/hca_shared_devices: "1"
+            requests:
+              cpu: "0"
+              memory: 600Gi
+          securityContext:
+            capabilities:
+              add:
+              - IPC_LOCK
+              - SYS_RESOURCE
+            privileged: true
+          volumeMounts:
+          - mountPath: /data
+            name: hostpath-0
+          - mountPath: /dev/shm
+            name: emptydir-0
+          - mountPath: /var/log
+            name: shared-log-path
+          - mountPath: /gpfs/users/lzj
+            name: auto-pvc-0
+          - mountPath: /gpfs/shared_data
+            name: auto-pvc-1
+          - mountPath: /gpfs/envs
+            name: auto-pvc-2
+            readOnly: true
+            subPath: envs
+          - mountPath: /gpfs/datasets
+            name: auto-pvc-2
+            readOnly: true
+            subPath: datasets
+          - mountPath: /gpfs/models
+            name: auto-pvc-2
+            readOnly: true
+            subPath: models
+        - args:
+          - -c
+          - bash /root/check_filebeat.sh
+          command:
+          - /bin/bash
+          env:
+          - name: LOG_COLLECTOR_ENV_TAGS
+            value: __pod_name__|__pod_ip__|__namespace__|__node_name__|__node_ip__
+          - name: __pod_name__
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.name
+          - name: __pod_ip__
+            valueFrom:
+              fieldRef:
+                fieldPath: status.podIP
+          - name: __namespace__
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.namespace
+          - name: __job_name__
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.labels['jobname']
+          - name: __node_name__
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          - name: __node_ip__
+            valueFrom:
+              fieldRef:
+                fieldPath: status.hostIP
+          - name: MAX_MEM
+            valueFrom:
+              resourceFieldRef:
+                containerName: logcollector
+                divisor: "0"
+                resource: limits.memory
+          - name: JOB_NAME
+            value: job-8aff3e5cb0cb-20260930152513
+          image: harbor.local.clusters/bp/volces/logcollector:20241231-2
+          imagePullPolicy: Always
+          name: logcollector
+          resources:
+            limits:
+              cpu: "1"
+              memory: 2Gi
+            requests:
+              cpu: "1"
+              memory: 2Gi
+          volumeMounts:
+          - mountPath: /usr/local/container/filebeat-7.12.0/etc/
+            name: log-collector-config
+            readOnly: true
+          - mountPath: /var/log
+            name: shared-log-path
+          - mountPath: /usr/local/container/filebeat-7.12.0/data
+            name: log-collector-data
+          - mountPath: /usr/local/container/filebeat-7.12.0/logs
+            name: log-collector-logs
+          - mountPath: /gpfs/users/lzj
+            name: auto-pvc-0
+          - mountPath: /gpfs/shared_data
+            name: auto-pvc-1
+          - mountPath: /gpfs/envs
+            name: auto-pvc-2
+            readOnly: true
+            subPath: envs
+          - mountPath: /gpfs/datasets
+            name: auto-pvc-2
+            readOnly: true
+            subPath: datasets
+          - mountPath: /gpfs/models
+            name: auto-pvc-2
+            readOnly: true
+            subPath: models
+        dnsPolicy: ClusterFirstWithHostNet
+        hostNetwork: true
+        initContainers:
+        - command:
+          - /bin/bash
+          - -c
+          - |
+            sync;
+            echo 1 > /proc/sys/vm/drop_caches;
+            echo "Cache dropped successfully";
+          image: harbor.local.clusters/bp/lmsysorg/sglang:dev-cu13-0909-demotion-ssd-video-autotune-limitqueue-image400-rebase-main
+          name: drop-cache
+          resources: {}
+          securityContext:
+            privileged: true
+            runAsGroup: 0
+            runAsNonRoot: false
+            runAsUser: 0
+          volumeMounts:
+          - mountPath: /gpfs/users/lzj
+            name: auto-pvc-0
+          - mountPath: /gpfs/shared_data
+            name: auto-pvc-1
+          - mountPath: /gpfs/envs
+            name: auto-pvc-2
+            readOnly: true
+            subPath: envs
+          - mountPath: /gpfs/datasets
+            name: auto-pvc-2
+            readOnly: true
+            subPath: datasets
+          - mountPath: /gpfs/models
+            name: auto-pvc-2
+            readOnly: true
+            subPath: models
+        restartPolicy: Never
+        terminationGracePeriodSeconds: 3
+        volumes:
+        - hostPath:
+            path: /data
+          name: hostpath-0
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 600Gi
+          name: emptydir-0
+        - configMap:
+            defaultMode: 420
+            name: north-serving-log-collector-config
+          name: log-collector-config
+        - emptyDir: {}
+          name: shared-log-path
+        - emptyDir: {}
+          name: log-collector-data
+        - emptyDir: {}
+          name: log-collector-logs
+        - name: auto-pvc-0
+          persistentVolumeClaim:
+            claimName: lzj
+        - name: auto-pvc-1
+          persistentVolumeClaim:
+            claimName: share
+        - name: auto-pvc-2
+          persistentVolumeClaim:
+            claimName: share-readonly
+            readOnly: true
+
+

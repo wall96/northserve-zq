@@ -1,0 +1,13 @@
+case,input_tokens,output_tokens,num_prompts,request_rate,return_code,log_path,jsonl_path
+short_in_short_out,128,128,50,8,1,bench_results/random_matrix/20260423_133429/logs/01_short_in_short_out.log,bench_results/random_matrix/20260423_133429/jsonl/01_short_in_short_out.jsonl
+short_in_long_out,128,1024,30,4,1,bench_results/random_matrix/20260423_133429/logs/02_short_in_long_out.log,bench_results/random_matrix/20260423_133429/jsonl/02_short_in_long_out.jsonl
+medium_in_short_out,1024,128,30,4,1,bench_results/random_matrix/20260423_133429/logs/03_medium_in_short_out.log,bench_results/random_matrix/20260423_133429/jsonl/03_medium_in_short_out.jsonl
+medium_in_medium_out,1024,1024,20,4,1,bench_results/random_matrix/20260423_133429/logs/04_medium_in_medium_out.log,bench_results/random_matrix/20260423_133429/jsonl/04_medium_in_medium_out.jsonl
+long_in_short_out,4096,128,15,2,1,bench_results/random_matrix/20260423_133429/logs/05_long_in_short_out.log,bench_results/random_matrix/20260423_133429/jsonl/05_long_in_short_out.jsonl
+long_in_long_out,4096,1024,15,2,1,bench_results/random_matrix/20260423_133429/logs/06_long_in_long_out.log,bench_results/random_matrix/20260423_133429/jsonl/06_long_in_long_out.jsonl
+8k_in_2k_out,8192,2048,10,2,1,bench_results/random_matrix/20260423_133429/logs/07_8k_in_2k_out.log,bench_results/random_matrix/20260423_133429/jsonl/07_8k_in_2k_out.jsonl
+8k_in_4k_out,8192,4096,10,2,1,bench_results/random_matrix/20260423_133429/logs/08_8k_in_4k_out.log,bench_results/random_matrix/20260423_133429/jsonl/08_8k_in_4k_out.jsonl
+16k_in_2k_out,16384,2048,10,2,1,bench_results/random_matrix/20260423_133429/logs/09_16k_in_2k_out.log,bench_results/random_matrix/20260423_133429/jsonl/09_16k_in_2k_out.jsonl
+16k_in_4k_out,16384,4096,8,2,1,bench_results/random_matrix/20260423_133429/logs/10_16k_in_4k_out.log,bench_results/random_matrix/20260423_133429/jsonl/10_16k_in_4k_out.jsonl
+24k_in_2k_out,24576,2048,6,1,1,bench_results/random_matrix/20260423_133429/logs/11_24k_in_2k_out.log,bench_results/random_matrix/20260423_133429/jsonl/11_24k_in_2k_out.jsonl
+24k_in_4k_out,24576,4096,6,1,1,bench_results/random_matrix/20260423_133429/logs/12_24k_in_4k_out.log,bench_results/random_matrix/20260423_133429/jsonl/12_24k_in_4k_out.jsonl

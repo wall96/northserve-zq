@@ -1,0 +1,731 @@
+{
+  "base_url": "http://10.51.1.8:30000",
+  "load_base_url": "http://10.51.6.37:38848",
+  "control_base_url": "http://10.51.1.8:30000",
+  "endpoint_layout": "separate",
+  "tp_size": 8,
+  "dp_size": 1,
+  "verify_num_draft_tokens": 8,
+  "simulate_acc_len": 1.0,
+  "batch_size_per_rank_sweep": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "fracs": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "settings": {
+    "input_len": 16,
+    "temperature": 1.0,
+    "min_steady_steps": 32,
+    "min_steady_seconds": 10.0,
+    "round_timeout_seconds": 300.0,
+    "ramp_token_slack": 0
+  },
+  "repeats": 1,
+  "seed": 42,
+  "timestamp": 1787835137.160828,
+  "timestamp_iso": "2026-08-27T12:52:17+0000",
+  "conversion_formula": "batch_tokens = num_running_reqs_per_rank * verify_num_draft_tokens; steps_per_sec = 1 / median(server-side step_time over aligned steady steps)",
+  "static_conditioning_caveat": "Profiled with SGLANG_RAGGED_VERIFY_MODE=static: a verify step of B tokens comes from B/(gamma+1) requests, the fewest possible for that B. A compact-mode step with the same B usually spans more requests and reads more KV history, so the table slightly over-estimates steps_per_sec and the scheduler may admit slightly more than optimal. Much smaller bias than the retired non-spec decode proxy, and in the opposite direction.",
+  "records_jsonl": "kimi_k3_dspark_sps_pd.records.jsonl",
+  "rounds_jsonl": "kimi_k3_dspark_sps_pd.rounds.jsonl",
+  "round_summaries": [
+    {
+      "repeat": 0,
+      "batch_size": 1,
+      "batch_size_per_rank": 1,
+      "frac": 0.25,
+      "batch_tokens": 2,
+      "steps_per_sec": 65.01654671113798,
+      "num_steady_steps": 536,
+      "match_fraction": 0.9527145359019265,
+      "per_rank_median_step_time": [
+        0.0153807
+      ],
+      "load_info": {
+        "num_requests": 1,
+        "max_new_tokens": 572,
+        "wall_seconds": 12.244,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 1,
+      "batch_size_per_rank": 1,
+      "frac": 0.5,
+      "batch_tokens": 4,
+      "steps_per_sec": 61.55626550448437,
+      "num_steady_steps": 563,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0162453
+      ],
+      "load_info": {
+        "num_requests": 1,
+        "max_new_tokens": 572,
+        "wall_seconds": 12.399,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 1,
+      "batch_size_per_rank": 1,
+      "frac": 0.75,
+      "batch_tokens": 6,
+      "steps_per_sec": 59.044076403034865,
+      "num_steady_steps": 563,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0169365
+      ],
+      "load_info": {
+        "num_requests": 1,
+        "max_new_tokens": 572,
+        "wall_seconds": 12.489,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 1,
+      "batch_size_per_rank": 1,
+      "frac": 1.0,
+      "batch_tokens": 8,
+      "steps_per_sec": 58.520941718994145,
+      "num_steady_steps": 563,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0170879
+      ],
+      "load_info": {
+        "num_requests": 1,
+        "max_new_tokens": 572,
+        "wall_seconds": 12.561,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 2,
+      "batch_size_per_rank": 2,
+      "frac": 0.25,
+      "batch_tokens": 5,
+      "steps_per_sec": 59.86625877789019,
+      "num_steady_steps": 561,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0167039
+      ],
+      "load_info": {
+        "num_requests": 2,
+        "max_new_tokens": 572,
+        "wall_seconds": 12.697,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 2,
+      "batch_size_per_rank": 2,
+      "frac": 0.5,
+      "batch_tokens": 9,
+      "steps_per_sec": 48.972795612037515,
+      "num_steady_steps": 538,
+      "match_fraction": 0.9578947368421052,
+      "per_rank_median_step_time": [
+        0.0204195
+      ],
+      "load_info": {
+        "num_requests": 2,
+        "max_new_tokens": 572,
+        "wall_seconds": 12.717,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 2,
+      "batch_size_per_rank": 2,
+      "frac": 0.75,
+      "batch_tokens": 12,
+      "steps_per_sec": 49.00471425351119,
+      "num_steady_steps": 560,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0204062
+      ],
+      "load_info": {
+        "num_requests": 2,
+        "max_new_tokens": 572,
+        "wall_seconds": 12.952,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 2,
+      "batch_size_per_rank": 2,
+      "frac": 1.0,
+      "batch_tokens": 16,
+      "steps_per_sec": 48.92080699763223,
+      "num_steady_steps": 561,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0204412
+      ],
+      "load_info": {
+        "num_requests": 2,
+        "max_new_tokens": 572,
+        "wall_seconds": 12.923,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 4,
+      "batch_size_per_rank": 4,
+      "frac": 0.25,
+      "batch_tokens": 11,
+      "steps_per_sec": 49.0524296894736,
+      "num_steady_steps": 556,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.020386349999999998
+      ],
+      "load_info": {
+        "num_requests": 4,
+        "max_new_tokens": 572,
+        "wall_seconds": 13.096,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 4,
+      "batch_size_per_rank": 4,
+      "frac": 0.5,
+      "batch_tokens": 18,
+      "steps_per_sec": 43.87552513519146,
+      "num_steady_steps": 520,
+      "match_fraction": 0.9582577132486388,
+      "per_rank_median_step_time": [
+        0.02279175
+      ],
+      "load_info": {
+        "num_requests": 4,
+        "max_new_tokens": 572,
+        "wall_seconds": 13.323,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 4,
+      "batch_size_per_rank": 4,
+      "frac": 0.75,
+      "batch_tokens": 25,
+      "steps_per_sec": 40.47968425846278,
+      "num_steady_steps": 508,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.02470375
+      ],
+      "load_info": {
+        "num_requests": 4,
+        "max_new_tokens": 572,
+        "wall_seconds": 13.345,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 4,
+      "batch_size_per_rank": 4,
+      "frac": 1.0,
+      "batch_tokens": 32,
+      "steps_per_sec": 40.71611503116819,
+      "num_steady_steps": 500,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0245603
+      ],
+      "load_info": {
+        "num_requests": 4,
+        "max_new_tokens": 572,
+        "wall_seconds": 13.355,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 8,
+      "batch_size_per_rank": 8,
+      "frac": 0.25,
+      "batch_tokens": 22,
+      "steps_per_sec": 43.859649122807014,
+      "num_steady_steps": 552,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0228
+      ],
+      "load_info": {
+        "num_requests": 8,
+        "max_new_tokens": 572,
+        "wall_seconds": 13.606,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 8,
+      "batch_size_per_rank": 8,
+      "frac": 0.5,
+      "batch_tokens": 36,
+      "steps_per_sec": 37.52542347440391,
+      "num_steady_steps": 472,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0266486
+      ],
+      "load_info": {
+        "num_requests": 8,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.18,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 8,
+      "batch_size_per_rank": 8,
+      "frac": 0.75,
+      "batch_tokens": 50,
+      "steps_per_sec": 34.79410587846419,
+      "num_steady_steps": 424,
+      "match_fraction": 0.972972972972973,
+      "per_rank_median_step_time": [
+        0.0287405
+      ],
+      "load_info": {
+        "num_requests": 8,
+        "max_new_tokens": 572,
+        "wall_seconds": 13.705,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 8,
+      "batch_size_per_rank": 8,
+      "frac": 1.0,
+      "batch_tokens": 64,
+      "steps_per_sec": 32.848543577699125,
+      "num_steady_steps": 424,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.03044275
+      ],
+      "load_info": {
+        "num_requests": 8,
+        "max_new_tokens": 572,
+        "wall_seconds": 13.821,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 16,
+      "batch_size_per_rank": 16,
+      "frac": 0.25,
+      "batch_tokens": 44,
+      "steps_per_sec": 35.78227203114489,
+      "num_steady_steps": 493,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0279468
+      ],
+      "load_info": {
+        "num_requests": 16,
+        "max_new_tokens": 572,
+        "wall_seconds": 16.651,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 16,
+      "batch_size_per_rank": 16,
+      "frac": 0.5,
+      "batch_tokens": 72,
+      "steps_per_sec": 29.349354167461545,
+      "num_steady_steps": 363,
+      "match_fraction": 0.9712041884816754,
+      "per_rank_median_step_time": [
+        0.0340723
+      ],
+      "load_info": {
+        "num_requests": 16,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.224,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 16,
+      "batch_size_per_rank": 16,
+      "frac": 0.75,
+      "batch_tokens": 100,
+      "steps_per_sec": 27.507667762388767,
+      "num_steady_steps": 346,
+      "match_fraction": 0.9672131147540983,
+      "per_rank_median_step_time": [
+        0.0363535
+      ],
+      "load_info": {
+        "num_requests": 16,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.07,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 16,
+      "batch_size_per_rank": 16,
+      "frac": 1.0,
+      "batch_tokens": 128,
+      "steps_per_sec": 26.986874933376154,
+      "num_steady_steps": 330,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.03705505
+      ],
+      "load_info": {
+        "num_requests": 16,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.184,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 24,
+      "batch_size_per_rank": 24,
+      "frac": 0.25,
+      "batch_tokens": 66,
+      "steps_per_sec": 29.37150846193159,
+      "num_steady_steps": 375,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.034046599999999996
+      ],
+      "load_info": {
+        "num_requests": 24,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.39,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 24,
+      "batch_size_per_rank": 24,
+      "frac": 0.5,
+      "batch_tokens": 108,
+      "steps_per_sec": 26.730677729603155,
+      "num_steady_steps": 317,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.037410200000000005
+      ],
+      "load_info": {
+        "num_requests": 24,
+        "max_new_tokens": 572,
+        "wall_seconds": 13.607,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 24,
+      "batch_size_per_rank": 24,
+      "frac": 0.75,
+      "batch_tokens": 150,
+      "steps_per_sec": 24.94107670628141,
+      "num_steady_steps": 305,
+      "match_fraction": 0.9660493827160493,
+      "per_rank_median_step_time": [
+        0.0400945
+      ],
+      "load_info": {
+        "num_requests": 24,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.486,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 24,
+      "batch_size_per_rank": 24,
+      "frac": 1.0,
+      "batch_tokens": 192,
+      "steps_per_sec": 23.784267182943825,
+      "num_steady_steps": 298,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0420446
+      ],
+      "load_info": {
+        "num_requests": 24,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.748,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 32,
+      "batch_size_per_rank": 32,
+      "frac": 0.25,
+      "batch_tokens": 88,
+      "steps_per_sec": 27.3546918767507,
+      "num_steady_steps": 345,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0365568
+      ],
+      "load_info": {
+        "num_requests": 32,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.674,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 32,
+      "batch_size_per_rank": 32,
+      "frac": 0.5,
+      "batch_tokens": 144,
+      "steps_per_sec": 25.562894946726928,
+      "num_steady_steps": 340,
+      "match_fraction": 0.9380053908355795,
+      "per_rank_median_step_time": [
+        0.0391192
+      ],
+      "load_info": {
+        "num_requests": 32,
+        "max_new_tokens": 572,
+        "wall_seconds": 17.271,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 32,
+      "batch_size_per_rank": 32,
+      "frac": 0.75,
+      "batch_tokens": 200,
+      "steps_per_sec": 22.469082542421628,
+      "num_steady_steps": 297,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0445056
+      ],
+      "load_info": {
+        "num_requests": 32,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.831,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 32,
+      "batch_size_per_rank": 32,
+      "frac": 1.0,
+      "batch_tokens": 256,
+      "steps_per_sec": 21.057108985278976,
+      "num_steady_steps": 281,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0474899
+      ],
+      "load_info": {
+        "num_requests": 32,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.957,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 48,
+      "batch_size_per_rank": 48,
+      "frac": 0.25,
+      "batch_tokens": 132,
+      "steps_per_sec": 24.87877815344733,
+      "num_steady_steps": 315,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0401949
+      ],
+      "load_info": {
+        "num_requests": 48,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.876,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 48,
+      "batch_size_per_rank": 48,
+      "frac": 0.5,
+      "batch_tokens": 216,
+      "steps_per_sec": 21.83701723814141,
+      "num_steady_steps": 258,
+      "match_fraction": 0.926829268292683,
+      "per_rank_median_step_time": [
+        0.045793799999999996
+      ],
+      "load_info": {
+        "num_requests": 48,
+        "max_new_tokens": 572,
+        "wall_seconds": 14.93,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 48,
+      "batch_size_per_rank": 48,
+      "frac": 0.75,
+      "batch_tokens": 300,
+      "steps_per_sec": 19.280304783058014,
+      "num_steady_steps": 252,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.05186639999999999
+      ],
+      "load_info": {
+        "num_requests": 48,
+        "max_new_tokens": 572,
+        "wall_seconds": 15.038,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 48,
+      "batch_size_per_rank": 48,
+      "frac": 1.0,
+      "batch_tokens": 384,
+      "steps_per_sec": 18.288155493213267,
+      "num_steady_steps": 191,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0546802
+      ],
+      "load_info": {
+        "num_requests": 48,
+        "max_new_tokens": 572,
+        "wall_seconds": 12.73,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 64,
+      "batch_size_per_rank": 64,
+      "frac": 0.25,
+      "batch_tokens": 176,
+      "steps_per_sec": 22.539884325313643,
+      "num_steady_steps": 331,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0443658
+      ],
+      "load_info": {
+        "num_requests": 64,
+        "max_new_tokens": 572,
+        "wall_seconds": 17.319,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 64,
+      "batch_size_per_rank": 64,
+      "frac": 0.5,
+      "batch_tokens": 288,
+      "steps_per_sec": 19.19400532825588,
+      "num_steady_steps": 246,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.052099599999999996
+      ],
+      "load_info": {
+        "num_requests": 64,
+        "max_new_tokens": 572,
+        "wall_seconds": 15.499,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 64,
+      "batch_size_per_rank": 64,
+      "frac": 0.75,
+      "batch_tokens": 400,
+      "steps_per_sec": 16.924597533070664,
+      "num_steady_steps": 245,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.0590856
+      ],
+      "load_info": {
+        "num_requests": 64,
+        "max_new_tokens": 572,
+        "wall_seconds": 17.638,
+        "reached_target": true
+      }
+    },
+    {
+      "repeat": 0,
+      "batch_size": 64,
+      "batch_size_per_rank": 64,
+      "frac": 1.0,
+      "batch_tokens": 512,
+      "steps_per_sec": 16.04164410810464,
+      "num_steady_steps": 232,
+      "match_fraction": 1.0,
+      "per_rank_median_step_time": [
+        0.06233775
+      ],
+      "load_info": {
+        "num_requests": 64,
+        "max_new_tokens": 572,
+        "wall_seconds": 17.15,
+        "reached_target": true
+      }
+    }
+  ],
+  "disaggregation_mode": "decode",
+  "disaggregation_transfer_backend": "mooncake"
+}

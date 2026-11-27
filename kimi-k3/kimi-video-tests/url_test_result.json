@@ -1,0 +1,17 @@
+{
+  "model": "moonshotai/Kimi-K3",
+  "base_url": "http://10.51.5.75:38848/v1",
+  "video_urls": [
+    "https://example.com/video.mp4"
+  ],
+  "question": "请描述这个视频的主要内容，尽量说明画面中的主体和动作。",
+  "status_code": 400,
+  "latency_s": 20.0,
+  "response": {
+    "error": {
+      "type": "Bad Request",
+      "code": "prefill_bad_request",
+      "message": "Prefill server error (400 Bad Request): {\"object\":\"error\",\"message\":\"An exception occurred while loading VIDEO data at index 0: Error while loading data https://example.com/video.mp4: HTTPSConnectionPool(host='example.com', port=443): Max retries exceeded with url: /video.mp4 (Caused by NewConnectionError(\\\"HTTPSConnection(host='example.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\\\"))\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}"
+    }
+  }
+}

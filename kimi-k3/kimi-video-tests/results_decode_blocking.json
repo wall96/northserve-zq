@@ -1,0 +1,126 @@
+{
+  "baseline_heavy": {
+    "label": "heavy_alone",
+    "videos": [
+      "14_real_street_traffic_30s.mp4",
+      "15_real_cooking_long_with_audio_small.mp4"
+    ],
+    "t_sent": 1788353314.0948741,
+    "ttft_s": 17.091,
+    "error": null,
+    "raw_lines_seen": 2,
+    "first_raw_lines": [
+      "data: {\"id\":\"db11d49a0f294fadad30286ede07a2a4\",\"object\":\"chat.completion.chunk\",\"created\":1788353330,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}",
+      "data: {\"id\":\"db11d49a0f294fadad30286ede07a2a4\",\"object\":\"chat.completion.chunk\",\"created\":1788353330,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ç¨æ·\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}"
+    ]
+  },
+  "baseline_light": {
+    "label": "light_alone",
+    "videos": [
+      "07_black_screen.mp4"
+    ],
+    "t_sent": 1788353333.1905913,
+    "ttft_s": 1.756,
+    "error": null,
+    "raw_lines_seen": 2,
+    "first_raw_lines": [
+      "data: {\"id\":\"b6d21733363e4eee904190578845672d\",\"object\":\"chat.completion.chunk\",\"created\":1788353334,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}",
+      "data: {\"id\":\"b6d21733363e4eee904190578845672d\",\"object\":\"chat.completion.chunk\",\"created\":1788353334,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ç¨æ·\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}"
+    ]
+  },
+  "concurrent_runs": [
+    {
+      "light": {
+        "label": "light",
+        "videos": [
+          "07_black_screen.mp4"
+        ],
+        "t_sent": 1788353337.067018,
+        "ttft_s": 11.015,
+        "error": null,
+        "raw_lines_seen": 2,
+        "first_raw_lines": [
+          "data: {\"id\":\"5a40fd17e4fb4234b91e31d995e408ca\",\"object\":\"chat.completion.chunk\",\"created\":1788353348,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}",
+          "data: {\"id\":\"5a40fd17e4fb4234b91e31d995e408ca\",\"object\":\"chat.completion.chunk\",\"created\":1788353348,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ç¨æ·\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}"
+        ]
+      },
+      "heavy": {
+        "label": "heavy",
+        "videos": [
+          "14_real_street_traffic_30s.mp4",
+          "15_real_cooking_long_with_audio_small.mp4"
+        ],
+        "t_sent": 1788353336.9999597,
+        "ttft_s": 13.697,
+        "error": null,
+        "raw_lines_seen": 2,
+        "first_raw_lines": [
+          "data: {\"id\":\"220db69a9241429ba24894e4c51432a5\",\"object\":\"chat.completion.chunk\",\"created\":1788353350,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}",
+          "data: {\"id\":\"220db69a9241429ba24894e4c51432a5\",\"object\":\"chat.completion.chunk\",\"created\":1788353350,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ç¨æ·\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}"
+        ]
+      }
+    },
+    {
+      "light": {
+        "label": "light",
+        "videos": [
+          "07_black_screen.mp4"
+        ],
+        "t_sent": 1788353352.825242,
+        "ttft_s": 10.694,
+        "error": null,
+        "raw_lines_seen": 2,
+        "first_raw_lines": [
+          "data: {\"id\":\"485ceb1ffc06497a8cd77a72b4f60ece\",\"object\":\"chat.completion.chunk\",\"created\":1788353363,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}",
+          "data: {\"id\":\"485ceb1ffc06497a8cd77a72b4f60ece\",\"object\":\"chat.completion.chunk\",\"created\":1788353363,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ç¨æ·\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}"
+        ]
+      },
+      "heavy": {
+        "label": "heavy",
+        "videos": [
+          "14_real_street_traffic_30s.mp4",
+          "15_real_cooking_long_with_audio_small.mp4"
+        ],
+        "t_sent": 1788353352.7566788,
+        "ttft_s": 13.489,
+        "error": null,
+        "raw_lines_seen": 2,
+        "first_raw_lines": [
+          "data: {\"id\":\"f09d2601012243e2a7e065f4dd5f8832\",\"object\":\"chat.completion.chunk\",\"created\":1788353365,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}",
+          "data: {\"id\":\"f09d2601012243e2a7e065f4dd5f8832\",\"object\":\"chat.completion.chunk\",\"created\":1788353365,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ç¨æ·\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}"
+        ]
+      }
+    },
+    {
+      "light": {
+        "label": "light",
+        "videos": [
+          "07_black_screen.mp4"
+        ],
+        "t_sent": 1788353368.3525393,
+        "ttft_s": 11.784,
+        "error": null,
+        "raw_lines_seen": 2,
+        "first_raw_lines": [
+          "data: {\"id\":\"0b768e415f6b4eccbef2ea6e0b5ef2cb\",\"object\":\"chat.completion.chunk\",\"created\":1788353380,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}",
+          "data: {\"id\":\"0b768e415f6b4eccbef2ea6e0b5ef2cb\",\"object\":\"chat.completion.chunk\",\"created\":1788353380,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ç¨æ·\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}"
+        ]
+      },
+      "heavy": {
+        "label": "heavy",
+        "videos": [
+          "14_real_street_traffic_30s.mp4",
+          "15_real_cooking_long_with_audio_small.mp4"
+        ],
+        "t_sent": 1788353368.2884681,
+        "ttft_s": 14.087,
+        "error": null,
+        "raw_lines_seen": 2,
+        "first_raw_lines": [
+          "data: {\"id\":\"b3a08c2ad3d645c795f97c7a8651ff08\",\"object\":\"chat.completion.chunk\",\"created\":1788353381,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}",
+          "data: {\"id\":\"b3a08c2ad3d645c795f97c7a8651ff08\",\"object\":\"chat.completion.chunk\",\"created\":1788353381,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ç¨æ·\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}"
+        ]
+      }
+    }
+  ]
+}
